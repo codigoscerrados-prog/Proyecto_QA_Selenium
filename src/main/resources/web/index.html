@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tienda QA | Demostracion de comercio electronico</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container header-row"><div class="brand">TIENDA <span>QA</span> <small>entorno de practica</small></div>
+    <nav aria-label="Navegacion principal">
+      <button id="nav-products" type="button">Productos</button>
+      <button id="nav-cart" type="button">Carrito <span id="cart-count">(0)</span></button>
+      <button id="nav-register" type="button">Registrarse</button>
+      <button id="nav-login" type="button">Ingresar</button>
+      <button id="nav-logout" type="button" hidden>Salir</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="intro"><h1>Plataforma de comercio electronico</h1><p>Ambiente local para validar registro, acceso, carrito y checkout con Selenium WebDriver.</p></div>
+  <div id="flash-message" role="status" aria-live="polite" hidden></div>
+  <div id="welcome" class="welcome" hidden></div>
+
+  <section class="view" id="view-register" hidden>
+    <div class="panel narrow"><h2>Crear usuario</h2><p>Utiliza datos ficticios para esta demostracion.</p>
+      <form id="register-form" novalidate>
+        <label>Nombre completo<input id="register-name" autocomplete="off" placeholder="Ej.: Maria Lopez" required></label>
+        <label>Correo electronico<input id="register-email" type="email" autocomplete="off" placeholder="usuario@example.com" required></label>
+        <label>Contrasena (minimo 8 caracteres)<input id="register-password" type="password" autocomplete="new-password" required></label>
+        <button class="primary" type="submit" id="register-submit">Crear cuenta</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="view-login" hidden>
+    <div class="panel narrow"><h2>Iniciar sesion</h2><p>Accede con un usuario de prueba creado en esta sesión de la página.</p>
+      <form id="login-form" novalidate>
+        <label>Correo electronico<input id="login-email" type="email" autocomplete="off" required></label>
+        <label>Contrasena<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit" id="login-submit">Ingresar</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="view-products">
+    <div class="section-header"><h2>Catalogo de productos</h2><p>Productos y precios ficticios, expresados en soles.</p></div>
+    <div id="product-list" class="products"></div>
+  </section>
+
+  <section class="view" id="view-cart" hidden>
+    <div class="panel"><h2>Carrito de compras</h2><div id="cart-items"></div>
+      <div class="total-line">Subtotal <strong id="cart-subtotal">S/ 0.00</strong></div>
+      <div class="actions"><button id="continue-shopping" type="button">Seguir comprando</button><button class="primary" id="go-checkout" type="button">Continuar al checkout</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-checkout" hidden>
+    <div class="panel"><h2>Checkout</h2><p>Completa los datos de envio y facturacion. No se procesa ningun pago real.</p>
+      <form id="checkout-form" novalidate>
+        <div class="columns">
+          <div><h3>Datos de envio</h3>
+            <label>Destinatario<input id="ship-name" required></label>
+            <label>Direccion<input id="ship-address" required></label>
+            <label>Ciudad<input id="ship-city" required></label>
+            <label>Telefono<input id="ship-phone" required></label>
+          </div>
+          <div><h3>Datos de facturacion</h3>
+            <label>Tipo de comprobante<select id="bill-type"><option value="boleta">Boleta</option><option value="factura">Factura</option></select></label>
+            <label>Documento (DNI/RUC ficticio)<input id="bill-document" required></label>
+            <label>Medio de pago<select id="payment-method"><option value="aprobado">Tarjeta aprobada (simulada)</option><option value="entrega">Contra entrega (simulada)</option><option value="rechazado">Tarjeta rechazada (simulada)</option><option value="pendiente">Pago pendiente (simulado)</option></select></label>
+            <div class="checkout-total">Total a confirmar: <strong id="checkout-total">S/ 0.00</strong></div>
+          </div>
+        </div>
+        <button class="primary" type="submit" id="confirm-order">Confirmar pedido de prueba</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="view-confirmation" hidden>
+    <div class="panel"><h2>Pedido registrado</h2>
+      <p id="order-id" class="order-id"></p><p id="order-summary"></p>
+      <div id="email-preview" class="email-preview">
+        <h3>Vista previa del correo de confirmación (simulado)</h3>
+        <p id="email-body"></p>
+      </div>
+      <button id="back-products" class="primary" type="button">Volver al catalogo</button>
+    </div>
+  </section>
+</main>
+<footer class="container">Proyecto academico de QA · Sin transacciones ni emails reales · Datos de demostracion.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
